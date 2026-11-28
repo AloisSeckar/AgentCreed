@@ -16,13 +16,12 @@ import {
  * @param {boolean} autoRun - Whether to run the setup automatically without any prompts (defaults to false).
  */
 export async function creedSetup(autoRun = false) {
-  showMessage({ message: 'This CLI tool will help you establishing Agent Creed AI-assisted development in your project.' })
-  showMessage({ message: 'Refer to the documentation for more information.', linesAfter: 1 })
+  showMessage('This CLI tool will help you establishing Agent Creed AI-assisted development in your project.\nRefer to the documentation for more information.')
 
-  const isAutoRun = autoRun || await promptUser({ question: 'Do you want to set everything up automatically (no individual prompts)?', linesAfter: 1 })
+  const isAutoRun = autoRun || await promptUser({ question: 'Do you want to set everything up automatically (no individual prompts)?', color: 'cyan' })
 
   for (const file of CREED_FILES) {
-    if (!isAutoRun && !await promptUser({ question: `Set up '${file}' while preserving your instructions?` })) {
+    if (!isAutoRun && !await promptUser({ question: `Set up '${file}' while preserving your instructions?`, color: 'cyan' })) {
       showDebug(`Setup of '${file}' skipped.`)
       continue
     }
@@ -56,7 +55,7 @@ export async function creedSetup(autoRun = false) {
 
   // inform user
   const nextSkill = isUpdate ? 'creed-check' : 'creed-scan'
-  showSuccess({ message: 'SETUP COMPLETE', linesBefore: 1, linesAfter: 1 })
-  showMessage({ message: `Proceed with running \`${nextSkill}\` skill via your agent to make sure all instructions are consistent and up-to-date.` })
+  showSuccess('SETUP COMPLETE')
+  showMessage(`Proceed with running \`${nextSkill}\` skill via your agent to make sure all instructions are consistent and up-to-date.`)
 
 }

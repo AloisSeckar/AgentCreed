@@ -4,10 +4,7 @@
  * CLI tool to make necessary adjustments in target project folder.
  */
 
-import { 
-  getPackageManager, showMessage, showError, 
-  showDebug, showSuccess, showWarning,
-} from 'elrh-cosca'
+import { getPackageManager, showMessage, showError, showWarning } from 'elrh-cosca'
 import { CREED_VERSION } from './utils/constants.js'
 
 // get parameters passed by user
@@ -20,15 +17,11 @@ const args = process.argv.slice(2); // semicolon required
   const autoRun = args[1] === 'true'
   try {
     showMessage({ message: '========================================', color: 'yellow' })
-    showDebug({ message: `CLI version: ${CREED_VERSION}`, linesAfter: 1 })
-    showSuccess({ message: 'AGENT CREED CLI', linesAfter: 1 })
+    showMessage({ message: `AGENT CREED CLI v${CREED_VERSION}`, color: 'green' })
 
     switch (args[0]) {
       case 'update':
-        showWarning({
-          message: 'WARNING: Deprecated for removal\nUse `setup` for both setup and update functionality.',
-          linesAfter: 1,
-        })
+        showWarning('WARNING: Deprecated for removal\nUse `setup` for both setup and update functionality.')
         // falls through
       case 'setup':
         await (await import('./setup.js')).creedSetup(autoRun)
@@ -38,12 +31,11 @@ const args = process.argv.slice(2); // semicolon required
         status = 1
     }
     
-    showSuccess({ message: 'AGENT CREED CLI FINISHED', linesBefore: 1, linesAfter: 1 })
-    showDebug({ message: `CLI version: ${CREED_VERSION}` })
-    showMessage({ message: '========================================', linesAfter: 1, color: 'yellow' })
+    showMessage({ message: `AGENT CREED CLI v${CREED_VERSION} FINISHED`, color: 'green' })
+    showMessage({ message: '========================================', color: 'yellow' })
   } catch (error) {
     showError(`[agentcreed] CLI failed: ${error.message}`)
-    showDebug(error.stack)
+    showError(error.stack)
     status = 1
   }
   process.exit(status)

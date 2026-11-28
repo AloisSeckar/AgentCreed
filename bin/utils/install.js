@@ -146,14 +146,12 @@ export function applyManagedBlock(original, template, isSkill = false) {
  * and arrays get the missing items appended.
  */
 export async function setupAgentSettings() {
-  showMessage({ message: 'OPTIONAL: AGENT COMMAND PERMISSIONS', linesBefore: 1 })
-  showMessage({
-    message: 'AgentCreed can configure your agent tools to run reasonably safe commands (e.g. `git status`) without asking. '
-      + 'This changes what agents may do without your approval. Other settings in existing files are kept.',
-    linesAfter: 1,
-  })
+  showMessage({ message: 'OPTIONAL: AGENT COMMAND PERMISSIONS', color: 'blue' })
+  showMessage('AgentCreed can configure your agent tools to run reasonably safe commands (e.g. `git status`) without asking. '
+    + 'This changes what agents may do without your approval. Other settings in existing files are kept.')
   const picked = await promptUser({
     question: 'Select the agent tools to configure:',
+    color: 'cyan',
     multiChoice: CREED_AGENT_SETTINGS.map(({ label, file }) => `${label} (${file})`),
   })
   if (!picked.length) {
