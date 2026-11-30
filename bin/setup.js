@@ -18,10 +18,10 @@ import {
 export async function creedSetup(autoRun = false) {
   showMessage('This CLI tool will help you establishing Agent Creed AI-assisted development in your project.\nRefer to the documentation for more information.')
 
-  const isAutoRun = autoRun || await promptUser({ question: 'Do you want to set everything up automatically (no individual prompts)?', color: 'cyan' })
+  const isAutoRun = autoRun || await promptUser('Do you want to set everything up automatically (no individual prompts)?')
 
   for (const file of CREED_FILES) {
-    if (!isAutoRun && !await promptUser({ question: `Set up '${file}' while preserving your instructions?`, color: 'cyan' })) {
+    if (!isAutoRun && !await promptUser(`Set up '${file}' while preserving your instructions?`)) {
       showDebug(`Setup of '${file}' skipped.`)
       continue
     }

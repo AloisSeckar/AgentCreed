@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       elrh-cosca:
-        specifier: ^0.6.0-alpha.1
-        version: 0.6.0-alpha.1
+        specifier: ^0.6.0
+        version: 0.6.0
     devDependencies:
       vitest:
         specifier: ^5.1.2
@@ -350,8 +350,8 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
-  elrh-cosca@0.6.0-alpha.1:
-    resolution: {integrity: sha512-6JuvhO12DOurBIo66/FPrJxbahJe5fVmPQW7k6lTKqnyZygv2w2iGHMJNqcyIpnn373uofsNeoH2pa4NSh0g5Q==}
+  elrh-cosca@0.6.0:
+    resolution: {integrity: sha512-jgXRYt1c4Vc2wTBtR1RJ1MiWSkgUgQUsMIC1uDZrazM7iUQoKlpwPiP40dqQKTS+COtdESiF7ZT+eruDaNPKFA==}
     engines: {node: '>=22.13.0'}
 
   es-module-lexer@2.3.2:
@@ -700,7 +700,7 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  elrh-cosca@0.6.0-alpha.1:
+  elrh-cosca@0.6.0:
     dependencies:
       '@clack/prompts': 1.9.0
 

@@ -151,7 +151,6 @@ export async function setupAgentSettings() {
     + 'This changes what agents may do without your approval. Other settings in existing files are kept.')
   const picked = await promptUser({
     question: 'Select the agent tools to configure:',
-    color: 'cyan',
     multiChoice: CREED_AGENT_SETTINGS.map(({ label, file }) => `${label} (${file})`),
   })
   if (!picked.length) {

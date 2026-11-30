@@ -29,7 +29,7 @@
     "test": "pnpm vitest run"
   },
   "dependencies": {
-    "elrh-cosca": "^0.6.0-alpha.1"
+    "elrh-cosca": "^0.6.0"
   },
   "devDependencies": {
     "vitest": "^5.1.2"
