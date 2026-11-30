@@ -283,7 +283,7 @@ test('asks once which agent tools to configure even in automatic mode and create
 })
 
 test('creates only the picked agent permission files', async () => {
-  const { requests } = await setupFixture(['2'])
+  const { requests } = await setupFixture([[2]])
   await creedSetup(true)
   expect(await readJson('.claude/settings.json')).toEqual(SETTINGS_TEMPLATES['.claude/settings.json'])
   for (const file of ['.vscode/settings.json', '.gemini/settings.json', '.cursor/cli.json']) {
@@ -293,16 +293,15 @@ test('creates only the picked agent permission files', async () => {
 })
 
 test('accepts comma or space separated picks and ignores duplicates', async () => {
-  const { requests } = await setupFixture(['4 ,1,4'])
+  const { requests } = await setupFixture([[4, 1, 4]])
   await creedSetup(true)
   expect(requests.slice(CREED_FILES.length)).toEqual([templateUrl('.vscode/settings.json'), templateUrl('.cursor/cli.json')])
 })
 
-test('asks again after an invalid pick and picks nothing on an empty answer', async () => {
-  const { prompts, requests, output } = await setupFixture(['x', '9', '0', ''])
+test('asks once and picks nothing on an empty answer', async () => {
+  const { prompts, requests } = await setupFixture(declineSettings())
   await creedSetup(true)
-  expect(prompts.length).toBe(4)
-  expect(output.join('')).toContain("Invalid choice 'x'")
+  expect(prompts.length).toBe(1)
   expect(requests.length).toBe(CREED_FILES.length)
   for (const { file } of CREED_AGENT_SETTINGS) await expect(fs.access(file)).rejects.toMatchObject({ code: 'ENOENT' })
 })
@@ -363,7 +362,10 @@ test('the CLI logs a deprecation warning for update and delegates to setup', asy
     import { EventEmitter } from 'node:events'
     import { Readable } from 'node:stream'
     import readline from 'node:readline'
-    readline.createInterface = () => ({ close() {}, on() {}, once() {}, question: (_, callback) => queueMicrotask(() => callback('')) })
+    readline.createInterface = ({ input }) => ({
+      close() {}, on() {}, once() {},
+      prompt: () => setImmediate(() => input.emit('keypress', undefined, { name: 'return' })),
+    })
     https.get = (url, callback) => {
       const request = new EventEmitter()
       request.destroy = error => queueMicrotask(() => request.emit('error', error))

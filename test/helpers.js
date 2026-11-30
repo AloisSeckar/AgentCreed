@@ -18,17 +18,38 @@ export const METADATA = '---\nname: creed-dev\ndescription: Template skill\n---'
  * Answers to the agent permission prompt (always asked, even in automatic mode) picking no tool.
  *
  * @param {number} runs - Number of CLI runs the answers have to cover (defaults to 1).
- * @returns {string[]} Queued empty answers.
+ * @returns {number[][]} Queued empty picks.
  */
-export const declineSettings = (runs = 1) => Array(runs).fill('')
+export const declineSettings = (runs = 1) => Array.from({ length: runs }, () => [])
 
 /**
  * Answers to the agent permission prompt picking every tool.
  *
  * @param {number} runs - Number of CLI runs the answers have to cover (defaults to 1).
- * @returns {string[]} Queued answers listing all tool numbers.
+ * @returns {number[][]} Queued picks listing all tool numbers.
  */
-export const acceptSettings = (runs = 1) => Array(runs).fill(CREED_AGENT_SETTINGS.map((_, index) => index + 1).join(', '))
+export const acceptSettings = (runs = 1) => Array.from({ length: runs }, () => CREED_AGENT_SETTINGS.map((_, index) => index + 1))
+
+/**
+ * Translate an answer into the keypresses the clack prompt receives as `[sequence, key]` pairs.
+ * Tool picks (arrays of tool numbers) move the cursor, toggle each pick with space and submit with return.
+ * Yes/no answers press their first letter, an empty one just submits the default.
+ *
+ * @param {string|number[]} answer - Yes/no answer as text, or tool numbers to pick.
+ * @returns {Array<[string|undefined, object]>} Keypresses in the order they are pressed.
+ */
+export function answerKeys(answer) {
+  if (!Array.isArray(answer)) return /^[yn]/i.test(answer) ? [[answer[0], {}]] : [[undefined, { name: 'return' }]]
+  const keys = []
+  let cursor = 0
+  for (const pick of [...new Set(answer)].sort((a, b) => a - b)) {
+    for (let step = cursor; step < pick - 1; step++) keys.push([undefined, { name: 'down' }])
+    keys.push([undefined, { name: 'space' }])
+    cursor = pick - 1
+  }
+  keys.push([undefined, { name: 'return' }])
+  return keys
+}
 
 /** Mocked agent permission templates by file path */
 export const SETTINGS_TEMPLATES = {
@@ -57,7 +78,7 @@ export const templateUrl = file => `${CREED_FILES_URL}${file}`
 /**
  * Prepare an isolated test environment in a temp directory with mocked network, prompts, stdout and exit.
  *
- * @param {string[]} answers - Queued answers to prompts; an unexpected prompt fails the test.
+ * @param {Array<string|number[]>} answers - Queued answers to prompts (yes/no text or tool picks); an unexpected prompt fails the test.
  * @param {string} templateBlock - Managed block put into every mocked template.
  * @returns {Promise<{templates: Map<string, string|Error>, requests: string[], prompts: string[], output: string[], exit: object}>} Mutable templates by URL and the recorded requests, prompts, stdout output and the `process.exit` spy.
  */
@@ -96,21 +117,25 @@ export async function setupFixture(answers = [], templateBlock = block('Keep thi
     })
     return request
   })
-  const prompts = []
-  vi.spyOn(readline, 'createInterface').mockImplementation(() => {
-    const terminal = new EventEmitter()
-    terminal.close = () => {}
-    terminal.question = (question, callback) => {
-      prompts.push(question)
-      expect(answers.length, `Unexpected prompt: ${question}`).toBeGreaterThan(0)
-      queueMicrotask(() => callback(answers.shift()))
-    }
-    return terminal
-  })
   const output = []
   vi.spyOn(process.stdout, 'write').mockImplementation(message => {
     output.push(String(message))
     return true
+  })
+  const prompts = []
+  vi.spyOn(readline, 'createInterface').mockImplementation(({ input }) => {
+    const terminal = new EventEmitter()
+    terminal.close = () => {}
+    terminal.prompt = () => {
+      const frameStart = output.length
+      expect(answers.length, 'Unexpected prompt').toBeGreaterThan(0)
+      const answer = answers.shift()
+      setImmediate(() => {
+        prompts.push(output.slice(frameStart).join(''))
+        for (const [sequence, key] of answerKeys(answer)) input.emit('keypress', sequence, key)
+      })
+    }
+    return terminal
   })
   const exit = vi.spyOn(process, 'exit').mockImplementation(() => {})
   return { templates, requests, prompts, output, exit }
