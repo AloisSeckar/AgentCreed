@@ -43,6 +43,17 @@ You are a senior SW developer with extensive experience in software analysis, de
 - Do not bundle unrelated changes or refactoring with feature work. Log them into `.creed/BACKLOG.md` instead.
 - Do not remove unused code you encounter on your own. Log it into `.creed/BACKLOG.md`.
 
+## Tests
+
+- Add or update tests for every behavior change you introduce or bug you fix, if the project has a test suite. For bug fixes, write a regression test that fails without the fix.
+- If the project has no test suite yet, do not set one up on your own; suggest it to the user or log it into `.creed/BACKLOG.md`.
+- Test observable behavior and meaningful edge cases, not implementation details. Do not write tests that restate the implementation, check trivial constants or accessors, or test third-party library or language behavior.
+- Keep tests isolated and deterministic. Avoid real network calls, shared mutable state, or fragile timing dependencies; mock external boundaries using the patterns established in the codebase.
+- Never delete, skip, or weaken existing tests to make a run pass. If an existing test conflicts with changed requirements, update it deliberately; if an unrelated test fails, stop and inform the user.
+- Follow the project's existing test framework, structure, naming, and helpers, applying the same clean code and DRY rules as in production code.
+- Prefer running only the tests relevant to the change while iterating, then run the full suite before finishing when feasible.
+- Always list added, edited, or removed tests in your summary reply to the user, briefly stating what each covers.
+
 ## Comments & Documentation
 
 - Write comments and documentation in simple, plain English. Use active voice. Keep sentences short and direct. Avoid jargon, buzzwords, unnecessary synonyms and flowery language.
