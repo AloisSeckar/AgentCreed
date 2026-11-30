@@ -33,7 +33,7 @@ When moving or rephrasing a `source`, move text word for word by default and kee
 
 ## 0. Preparation
 
-If and only if `.creed/.check` is not present in `project root` (typically the first run after `agentcreed setup`), skip the `git status` and `git pull --ff-only` check required by `creed-dev` and continue right away. On all other runs, follow `creed-dev` and stop if the worktree is dirty.
+If and only if `.creed/.meta` in `project root` has `check: never` (typically the first run after `agentcreed setup`), skip the `git status` and `git pull --ff-only` check required by `creed-dev` and continue right away. On all other runs, follow `creed-dev` and stop if the worktree is dirty.
 
 ## 1. Gathering information
 
@@ -106,6 +106,6 @@ Respond with a summary of:
 - typos and grammar mistakes fixed
 - every moved or rephrased rule with its old and new wording, marked as kept, merged, strengthened, weakened or dropped
 
-Finally, write the current local timestamp in ISO 8601 format with a numeric UTC offset into `.creed/.check` in `project root`. Create the file if missing. Overwrite it if exists. To get the timestamp, run `date +%Y-%m-%dT%H:%M:%S%z` on Unix/macOS/Git Bash or `Get-Date -Format o` on PowerShell. If that fails, use any other suitable method that preserves the local time and offset.
+Finally, update the `check` value in `.creed/.meta` in `project root` to the current local timestamp in ISO 8601 format with a numeric UTC offset (preserving other entries such as `version`; create the file if missing). To get the timestamp, run `date +%Y-%m-%dT%H:%M:%S%z` on Unix/macOS/Git Bash or `Get-Date -Format o` on PowerShell. If that fails, use any other suitable method that preserves the local time and offset.
 
 <!-- ↑↑↑ agentcreed ↑↑↑ -->

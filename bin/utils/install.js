@@ -1,15 +1,13 @@
 // Helpers for AgentCreed setup command
 
 import fs from 'node:fs/promises'
-import path from 'node:path'
 import {
   createFileFromWebTemplate, deletePath, pathExists, promptUser,
-  showDebug, showMessage, updateJsonFile,
+  showDebug, showMessage, updateJsonFile, updateYamlFile,
 } from 'elrh-cosca'
 import {
   CREED_AGENT_SETTINGS, CREED_BLOCK_BEGIN, CREED_BLOCK_END,
-  CREED_CHECK_FILE, CREED_FILES_URL,
-  CREED_VERSION, CREED_VERSION_FILE,
+  CREED_FILES_URL, CREED_META_FILE, CREED_VERSION,
 } from './constants.js'
 
 // Index of the closing frontmatter line, or -1 when the document has no frontmatter.
@@ -175,18 +173,10 @@ export async function setupAgentSettings() {
 }
 
 /**
- * Write the installed AgentCreed version into `CREED_VERSION_FILE`.
+ * Update the installed AgentCreed version and reset the check status in `CREED_META_FILE`.
  */
-export async function writeVersionFile() {
-  assertContained(CREED_VERSION_FILE)
-  await fs.mkdir(path.dirname(CREED_VERSION_FILE), { recursive: true })
-  await writeContainedFile(CREED_VERSION_FILE, `${CREED_VERSION}`)
-}
-
-/**
- * Delete `CREED_CHECK_FILE` so the next `creed-scan` or `creed-check` run can skip the clean git workspace check.
- */
-export async function removeCheckFile() {
-  assertContained(CREED_CHECK_FILE)
-  await deletePath({ targetPath: CREED_CHECK_FILE, force: true, silent: true })
+export async function updateMetaFile() {
+  const options = { targetPath: CREED_META_FILE, createMissing: true, force: true, silent: true }
+  await updateYamlFile({ ...options, yamlKey: 'version', patch: CREED_VERSION })
+  await updateYamlFile({ ...options, yamlKey: 'check', patch: 'never' })
 }

@@ -42,7 +42,7 @@ It is not - at least not yet - oriented toward fully autonomous agentic systems.
 
 ### Setup behavior
 
-The `npx agentcreed setup [true|false]` command processes `AGENTS.md`, `ARCHITECTURE.md`, and `SECURITY.md` in the current working directory, followed by `.creed/SUGGESTIONS.md` (a file where agents collect pending findings about agent instructions), `.creed/BACKLOG.md` (a file where agents collect pending tasks for the project), and the `creed-dev`, `creed-chat`, `creed-scan`, `creed-check` and `creed-explain` skills. Missing files are copied from the complete templates, creating directories as needed. Finally, the installed CLI version is written to `.creed/.version`, and the closing hint suggests `creed-check` if `.creed/.version` already existed or `creed-scan` on a fresh setup.
+The `npx agentcreed setup [true|false]` command processes `AGENTS.md`, `ARCHITECTURE.md`, and `SECURITY.md` in the current working directory, followed by `.creed/SUGGESTIONS.md` (a file where agents collect pending findings about agent instructions), `.creed/BACKLOG.md` (a file where agents collect pending tasks for the project), and the `creed-dev`, `creed-chat`, `creed-scan`, `creed-check` and `creed-explain` skills. Missing files are copied from the complete templates, creating directories as needed. Finally, `.creed/.meta` is updated with `version` (the installed CLI version) and `check: never` (should be checked again), and the closing hint suggests `creed-check` if `.creed/.meta` already existed or `creed-scan` on a fresh setup.
 
 Templates come from the GitHub release tag matching the installed CLI version (`refs/tags/v<version>/src/`).
 
@@ -58,7 +58,7 @@ When used on a project where Agent Creed is already established, it effectively 
 
 ### Agent command permissions
 
-Before writing `.creed/.version`, both setup and update offer to pre-approve a short list of safe commands (e.g. `git status`, `git pull --ff-only`) for individual agent tools, and to force a confirmation or refusal for risky ones (e.g. `git stash drop`). This prompt is **always shown, even in automatic mode**, because the files change what agents may do without asking. Select the tools to configure in the interactive prompt (use arrow keys and space to toggle, then Enter to confirm; confirming with none selected skips all):
+Before updating `.creed/.meta`, both setup and update offer to pre-approve a short list of safe commands (e.g. `git status`, `git pull --ff-only`) for individual agent tools, and to force a confirmation or refusal for risky ones (e.g. `git stash drop`). This prompt is **always shown, even in automatic mode**, because the files change what agents may do without asking. Select the tools to configure in the interactive prompt (use arrow keys and space to toggle, then Enter to confirm; confirming with none selected skips all):
 
 | Tool | File |
 | ---- | ---- |

@@ -5,9 +5,9 @@ import {
   createFileFromWebTemplate, pathExists, promptUser, 
   showDebug, showMessage, showSuccess,
 } from 'elrh-cosca'
-import { CREED_FILES, CREED_FILES_URL, CREED_SKILLS, CREED_VERSION_FILE } from './utils/constants.js'
+import { CREED_FILES, CREED_FILES_URL, CREED_META_FILE, CREED_SKILLS } from './utils/constants.js'
 import { 
-  applyManagedBlock, fetchTemplate, removeCheckFile, setupAgentSettings, writeContainedFile, writeVersionFile,
+  applyManagedBlock, fetchTemplate, setupAgentSettings, updateMetaFile, writeContainedFile,
 } from './utils/install.js'
 
 /**
@@ -49,9 +49,8 @@ export async function creedSetup(autoRun = false) {
   await setupAgentSettings()
 
   // .creed folder adjustments
-  const isUpdate = pathExists({ targetPath: CREED_VERSION_FILE })
-  await writeVersionFile()
-  await removeCheckFile()
+  const isUpdate = pathExists({ targetPath: CREED_META_FILE })
+  await updateMetaFile()
 
   // inform user
   const nextSkill = isUpdate ? 'creed-check' : 'creed-scan'

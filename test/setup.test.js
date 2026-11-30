@@ -7,7 +7,7 @@ import { expect, test, vi } from 'vitest'
 import { creedSetup } from '../bin/setup.js'
 import {
   CREED_AGENT_SETTINGS, CREED_BLOCK_BEGIN, CREED_BLOCK_END, CREED_FILES, CREED_FILES_URL, CREED_SKILLS,
-  CREED_BACKLOG_FILE, CREED_SUGGESTIONS_FILE, CREED_VERSION, CREED_VERSION_FILE,
+  CREED_BACKLOG_FILE, CREED_META_FILE, CREED_SUGGESTIONS_FILE, CREED_VERSION,
 } from '../bin/utils/constants.js'
 import {
   METADATA, SETTINGS_TEMPLATES, acceptSettings, block, declineSettings, linkOutside, setupFixture, templateUrl,
@@ -43,15 +43,15 @@ test('scaffolds all full templates from the pinned release tag in order without 
   }
 })
 
-test('writes the CLI version to the version file on every run and adapts the closing hint', async () => {
+test('updates the metadata file on every run, preserves other entries and adapts the closing hint', async () => {
   const { output } = await setupFixture(declineSettings(2))
   await creedSetup(true)
-  expect(await fs.readFile(CREED_VERSION_FILE, 'utf8')).toBe(CREED_VERSION)
+  expect(await fs.readFile(CREED_META_FILE, 'utf8')).toBe(`version: "${CREED_VERSION}"\ncheck: never\n`)
   expect(output.join('')).toContain('`creed-scan`')
   output.length = 0
-  await fs.writeFile(CREED_VERSION_FILE, 'stale')
+  await fs.writeFile(CREED_META_FILE, 'version: "0.0.1"\ncheck: 2026-11-30T16:01:37+0100\ncustom: keep\n')
   await creedSetup(true)
-  expect(await fs.readFile(CREED_VERSION_FILE, 'utf8')).toBe(CREED_VERSION)
+  expect(await fs.readFile(CREED_META_FILE, 'utf8')).toBe(`version: "${CREED_VERSION}"\ncheck: never\ncustom: keep\n`)
   expect(output.join('')).toContain('`creed-check`')
 })
 
@@ -65,7 +65,7 @@ test('does not rewrite files whose managed block is already current', async () =
   expect(await fs.readFile('AGENTS.md', 'utf8')).toBe(current)
 })
 
-test('refuses to write the version file through a symlinked .creed directory', async ({ skip }) => {
+test('refuses to write the metadata file through a symlinked .creed directory', async ({ skip }) => {
   await setupFixture(['n', ...CREED_FILES.map(() => 'n'), ...declineSettings()])
   const link = await linkOutside('.creed')
   if (!link) skip()
@@ -83,7 +83,7 @@ test('refuses to merge managed files behind a symlinked directory pointing outsi
   await expect(creedSetup(true)).rejects.toThrow(/outside of CWD via symlink/)
   expect(await fs.readFile(skill, 'utf8')).toBe(`${METADATA}\n\n${BLOCK}\n`)
   expect(await fs.readdir(path.dirname(skill))).toEqual(['SKILL.md'])
-  await expect(fs.access(CREED_VERSION_FILE)).rejects.toMatchObject({ code: 'ENOENT' })
+  await expect(fs.access(CREED_META_FILE)).rejects.toMatchObject({ code: 'ENOENT' })
 })
 
 test('downloads existing-file templates through COSCA and removes them after processing', async () => {
@@ -341,7 +341,7 @@ test('stops on an existing agent permission file that is not valid JSON and leav
   await fs.writeFile('.vscode/settings.json', original)
   await expect(creedSetup(true)).rejects.toThrow(/Could not set up '\.vscode\/settings\.json'/)
   expect(await fs.readFile('.vscode/settings.json', 'utf8')).toBe(original)
-  await expect(fs.access(CREED_VERSION_FILE)).rejects.toMatchObject({ code: 'ENOENT' })
+  await expect(fs.access(CREED_META_FILE)).rejects.toMatchObject({ code: 'ENOENT' })
   expect(output.join('')).not.toContain('SETUP COMPLETE')
 })
 
@@ -390,7 +390,7 @@ test('the CLI logs a deprecation warning for update and delegates to setup', asy
   expect(result.stdout).toContain('SETUP COMPLETE')
   expect(await fs.readFile('AGENTS.md', 'utf8')).toBe(`# Mine\n\n${BLOCK}\n`)
   expect(await fs.readFile('SECURITY.md', 'utf8')).toBe(`# T\n\n${BLOCK}\n`)
-  expect(await fs.readFile(CREED_VERSION_FILE, 'utf8')).toBe(CREED_VERSION)
+  expect(await fs.readFile(CREED_META_FILE, 'utf8')).toBe(`version: "${CREED_VERSION}"\ncheck: never\n`)
 })
 
 test('the CLI reports setup failures and exits nonzero', async () => {
