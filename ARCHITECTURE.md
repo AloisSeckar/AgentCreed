@@ -12,9 +12,9 @@ Methodology framework for AI-assisted development, shipped as an NPM CLI (`agent
 | --------------- | ------------------------------------------------------------- |
 | Language        | JavaScript (ES modules, `"type": "module"`)                   |
 | Runtime         | Node.js >=22.13.0 (`engines` field)                           |
-| Package manager | pnpm 12.21.0 (`packageManager` field)                         |
-| Dependencies    | `elrh-cosca` ^0.5.3 (CLI helpers: prompts, messages, file IO) |
-| Testing         | Vitest ^5.1.0 with Vitest snapshots                           |
+| Package manager | pnpm 12.23.0 (`packageManager` field)                         |
+| Dependencies    | `elrh-cosca` ^0.6.0 (CLI helpers: prompts, messages, file IO) |
+| Testing         | Vitest ^5.1.2 with Vitest snapshots                           |
 | Infrastructure  | None (no CI workflows, no containers)                         |
 
 ## Architecture
@@ -43,12 +43,12 @@ Managed content is delimited by `CREED_BLOCK_BEGIN` / `CREED_BLOCK_END` marker l
 
 - `bin/` - CLI entry (`cli.js`, where `update` is a deprecated alias) and setup command implementation (`setup.js`)
 - `bin/utils/` - shared constants (version, template URL, markers, managed file list) and `install.js` (template download, merge/replace of managed blocks, version file writing)
-- `src/` - templates distributed to target projects (`AGENTS.md`, `ARCHITECTURE.md`, `SECURITY.md`, `.creed/SUGGESTIONS.md`, `.creed/BACKLOG.md`, `.agents/skills/*`); root `AGENTS.md`, `ARCHITECTURE.md` and `SECURITY.md` point to them and add project-specific content
+- `src/` - templates distributed to target projects (`AGENTS.md`, `ARCHITECTURE.md`, `SECURITY.md`, `.creed/SUGGESTIONS.md`, `.creed/BACKLOG.md`, `.agents/skills/*`, and agent permission configs `.vscode/settings.json`, `.claude/settings.json`, `.gemini/settings.json`, `.cursor/cli.json`); root `AGENTS.md`, `ARCHITECTURE.md` and `SECURITY.md` point to them and add project-specific content
 - `.agents/skills/` - stub skills pointing to `src/.agents/skills/` so agent harnesses discover them in this repo; running `setup` or `update` here would merge full template content into them
 - `test/` - Vitest suite for setup and CLI behavior (temp dirs, mocked `https.get` and `readline`, Vitest snapshots)
 - `playground/` - manual sandbox; `test.js` runs the CLI against `void/` (empty project) and `established/` (pre-existing files)
-- `.creed/` - versioned agent work files; `SUGGESTIONS.md` (pending findings about agent instructions) and `BACKLOG.md` (pending project tasks) are merged/updated by setup and update like other managed files, `.version` is written by setup and update
-- `.vscode/` - editor file associations only
+- `.creed/` - versioned agent work files; `SUGGESTIONS.md` (pending findings about agent instructions) and `BACKLOG.md` (pending project tasks) are merged/updated by setup and update like other managed files, `.version` is written by setup and update, and `.check` records the last `creed-check` run timestamp (deleted by setup and update)
+- `.vscode/` - editor file associations and VS Code terminal auto-approve permissions (`settings.json`)
 
 The `README.md` describes usage and merge behavior.
 

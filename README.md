@@ -54,11 +54,11 @@ Existing files are merged in memory, preserving CRLF line endings when present a
 
 Unless `true` is passed, setup asks whether to run automatically or prompt once per file; declining a file leaves it untouched. Automatic mode suppresses further per-file prompts (excluding the [agent command permissions](#agent-command-permissions)). Malformed markers, unterminated skill frontmatter, and failed downloads stop setup with an error. A failed merge leaves its original intact; files already processed are not rolled back.
 
-When used on project where Agent Creed is already established, it effectively acts like an update - the project specific content is preserved, Agent Creed blocks and files are updated to the latest versions.
+When used on a project where Agent Creed is already established, it effectively acts like an update - the project-specific content is preserved, and Agent Creed blocks and files are updated to the latest versions.
 
 ### Agent command permissions
 
-Before writing `.creed/.version`, both setup and update offer to pre-approve a short list of safe commands (e.g. `git status`, `git pull --ff-only`) for individual agent tools, and to force a confirmation or refusal for risky ones (e.g. `git stash drop`). This prompt is **always shown, even in automatic mode**, because the files change what agents may do without asking. Enter the numbers of the tools to configure, separated by commas (an empty answer picks none):
+Before writing `.creed/.version`, both setup and update offer to pre-approve a short list of safe commands (e.g. `git status`, `git pull --ff-only`) for individual agent tools, and to force a confirmation or refusal for risky ones (e.g. `git stash drop`). This prompt is **always shown, even in automatic mode**, because the files change what agents may do without asking. Select the tools to configure in the interactive prompt (use arrow keys and space to toggle, then Enter to confirm; confirming with none selected skips all):
 
 | Tool | File |
 | ---- | ---- |
