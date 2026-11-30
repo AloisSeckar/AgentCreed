@@ -73,7 +73,7 @@ Skills shipped in `src/.agents/skills/`:
 - No semicolons (unless required by syntax), single quotes, 2-space indentation
 - LF line endings in the repository (via `.gitattributes`)
 - Exported functions are documented with JSDoc; exported constants have one-line `/** */` comments.
-- Managed file paths are defined in `bin/utils/constants.js`.
+- Managed file paths are defined in `bin/utils/constants.js` and reused across CLI code.
 - The CLI prefers `elrh-cosca` helpers for file operations and also uses Node.js filesystem APIs.
 
 ## Quick Commands

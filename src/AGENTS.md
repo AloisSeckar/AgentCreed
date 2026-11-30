@@ -35,7 +35,8 @@ Rules for `SECURITY.md` only:
 
 Rules for `ARCHITECTURE.md` only:
 
-- Every coding convention is documented twice: as a fact in `ARCHITECTURE.md` (e.g. "Functions are documented with JSDoc") and as the derived rule for writing code in the project-specific part of `AGENTS.md` (e.g. "Every function MUST have a JSDoc comment"). Both places must be kept in sync when a task adds, changes or removes a convention.
+- Coding conventions are documented once in `ARCHITECTURE.md` (typically under `## Conventions`). Respect all documented conventions when writing or modifying code, if any exist.
+- Never add, change or remove a documented convention in `ARCHITECTURE.md` just to fulfill the current task. Update conventions only when the task explicitly calls for it or after explicit user confirmation.
 
 ## Suggestions and backlog
 
