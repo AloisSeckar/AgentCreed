@@ -31,6 +31,8 @@ Fix typos and grammar mistakes in any file you read and may edit right away, wit
 
 When moving or rephrasing a `source`, move text word for word by default and keep its strength words (MUST, ALWAYS, NEVER, pause, make sure). Before applying such a change, compare each old rule with its new wording and mark it kept / merged / strengthened / weakened / dropped for the final report.
 
+Whenever a `TODO` is encountered in any file read or verified during this skill, add a question into `questions` for each one, quoting its file, line and text, asking whether it should be added into `.creed/BACKLOG.md` as a backlog item. If at least one `TODO` is found, also add two questions into `questions` (once per run): whether to move ALL the `TODO` items into `.creed/BACKLOG.md` as backlog items, and whether the `TODO` comments should be kept in the sources or erased.
+
 ## 0. Preparation
 
 If and only if `.creed/.meta` in `project root` has `check: never` (typically the first run after `agentcreed setup`), skip the `git status` and `git pull --ff-only` check required by `creed-dev` and continue right away. On all other runs, follow `creed-dev` and stop if the worktree is dirty.
