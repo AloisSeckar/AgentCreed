@@ -7,7 +7,7 @@ import { expect, test, vi } from 'vitest'
 import { creedSetup } from '../bin/setup.js'
 import {
   CREED_AGENT_SETTINGS, CREED_BLOCK_BEGIN, CREED_BLOCK_END, CREED_FILES, CREED_FILES_URL, CREED_SKILLS,
-  CREED_BACKLOG_FILE, CREED_META_FILE, CREED_SUGGESTIONS_FILE, CREED_VERSION,
+  CREED_BACKLOG_FILE, CREED_JOURNAL_FILE, CREED_META_FILE, CREED_SUGGESTIONS_FILE, CREED_VERSION,
 } from '../bin/utils/constants.js'
 import {
   METADATA, SETTINGS_TEMPLATES, acceptSettings, block, declineSettings, linkOutside, setupFixture, templateUrl,
@@ -165,7 +165,7 @@ test('handles empty files, literal first lines, CRLF, BOM and absent final newli
 })
 
 test('manual mode asks once per destination and leaves declined existing and missing files alone', async () => {
-  const { requests, prompts } = await setupFixture(['n', 'n', 'y', 'n', 'n', 'n', 'y', 'n', 'n', 'n', 'n', ...declineSettings()])
+  const { requests, prompts } = await setupFixture(['n', 'n', 'y', 'n', 'n', 'n', 'n', 'y', 'n', 'n', 'n', 'n', ...declineSettings()])
   await fs.writeFile('AGENTS.md', '# Untouched\nMy instructions')
   await fs.writeFile('ARCHITECTURE.md', '# Custom architecture\nUser body')
   await creedSetup()
@@ -178,7 +178,7 @@ test('manual mode asks once per destination and leaves declined existing and mis
   await expect(fs.access('AGENTS_temp.md')).rejects.toMatchObject({ code: 'ENOENT' })
 })
 
-for (const file of [CREED_SUGGESTIONS_FILE, CREED_BACKLOG_FILE]) {
+for (const file of [CREED_SUGGESTIONS_FILE, CREED_BACKLOG_FILE, CREED_JOURNAL_FILE]) {
   test(`merges an existing ${file} and preserves its entries on reruns`, async () => {
     await setupFixture(declineSettings(2))
     await fs.mkdir(path.dirname(file), { recursive: true })

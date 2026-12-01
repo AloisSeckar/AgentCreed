@@ -12,7 +12,7 @@ The following process is used to check and fix the current state of agent instru
 For the purpose of this skill, consider:
 
 - `project root` is the folder with the top-level `AGENTS.md` (usually the repository root).
-- `creed-files` are `AGENTS.md`, `ARCHITECTURE.md`, `SECURITY.md`, `.creed/BACKLOG.md` and `.creed/SUGGESTIONS.md` in `project root`. Other files with the same names in nested folders are ordinary `linked-files`.
+- `creed-files` are `AGENTS.md`, `ARCHITECTURE.md`, `SECURITY.md`, `.creed/BACKLOG.md`, `.creed/SUGGESTIONS.md` and `.creed/JOURNAL.md` in `project root`. Other files with the same names in nested folders are ordinary `linked-files`.
 - `linked-files` are instruction or documentation files a read file links to or directs to read/use, including skills it requires to be used (e.g. `creed-dev`). Exclude `creed-files` and exclude source code, test or configuration files. Read each file only once.
 - `security-boundaries` impose limits on code or agent actions from a security perspective that must always be fulfilled.
 - `agent-instructions` describe how agents should (or shouldn't) interact with the code or behave when performing given tasks (excluding security rules and project coding conventions).

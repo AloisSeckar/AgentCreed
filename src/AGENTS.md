@@ -60,4 +60,16 @@ Rules for `SUGGESTIONS.md` only:
   - `[local]` - the finding is caused by project-specific instructions (anything outside AgentCreed-managed text). Describe the issue and propose a fix. The user can fix it on his/her own.
   - `[agentcreed]` - the finding has origin in AgentCreed-managed text (managed blocks of any file, shipped skills). Persistent fix must be made in AgentCreed repository. Append the item with the note `Report to AgentCreed repository.` and add a draft of a temporary local override: the exact rule text the user can place into the project-specific part of `AGENTS.md` (after the closing marker). Start the draft with the line `<!-- TEMPORARY OVERRIDE of AgentCreed: re-assess after the next agentcreed update and remove if fixed upstream -->`. Never apply the override yourself.
 
+## Journal
+
+- [JOURNAL.md](./.creed/JOURNAL.md) - open journal recording decisions made during conversations and lessons learned from troubles encountered during development and debugging.
+
+Rules for `JOURNAL.md`:
+
+- Consult `JOURNAL.md` on demand when investigating historical reasons, debugging issues or making design decisions, to avoid repeating past mistakes.
+- When a notable decision is made or a lesson is learned during development or debugging, add it to `JOURNAL.md` and notify the user.
+- Group entries under `## YYYY-MM-DD` headings with the newest day at the top (immediately after `<!-- ↑↑↑ agentcreed ↑↑↑ -->`). If today's heading already exists, add to it; otherwise prepend a new heading.
+- Use unordered, unstructured bullet points (`- ...`). Keep each entry descriptive and short, not long prose.
+- Before adding an entry, read `JOURNAL.md` to avoid duplicating an existing note.
+
 <!-- ↑↑↑ agentcreed ↑↑↑ -->

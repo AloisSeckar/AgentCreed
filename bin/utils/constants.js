@@ -15,6 +15,9 @@ export const CREED_SUGGESTIONS_FILE = '.creed/SUGGESTIONS.md'
 /** Path to the file for storing pending project tasks */
 export const CREED_BACKLOG_FILE = '.creed/BACKLOG.md'
 
+/** Path to the file for storing project decisions and lessons learned */
+export const CREED_JOURNAL_FILE = '.creed/JOURNAL.md'
+
 /** Structural marker in instruction files - begin */
 export const CREED_BLOCK_BEGIN = '<!-- \u2193\u2193\u2193 agentcreed \u2193\u2193\u2193 -->'
 
@@ -37,6 +40,7 @@ export const CREED_FILES = [
   'SECURITY.md', 
   CREED_SUGGESTIONS_FILE,
   CREED_BACKLOG_FILE,
+  CREED_JOURNAL_FILE,
   ...CREED_SKILLS,
 ]
 
