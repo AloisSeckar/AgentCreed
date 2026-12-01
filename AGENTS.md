@@ -8,4 +8,6 @@ Edit skills only in `src/.agents/skills/`, never the stubs in `.agents/skills/`.
 
 Text between AgentCreed markers in `src/` is the source of the shipped templates. In this repository only, instruction files and AgentCreed-managed text may be edited directly, overriding the prohibition in `creed-dev` and the log-only rule for managed text in `creed-check`. This exception must not be added to the templates shipped to target projects.
 
+When adding or editing rules or instructions in this repository, always ensure they are consistent with existing and they're not introducing new conflicts or contradictions.
+
 The library `elrh-cosca` is the preferred way of handling file operations in the CLI. Always consider using available functions first. If desired functionality is not available, pause execution, inform the user and wait for further instructions.
