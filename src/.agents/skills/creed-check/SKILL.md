@@ -31,7 +31,7 @@ Fix typos and grammar mistakes in any file you read and may edit right away, wit
 
 When moving or rephrasing a `source`, move text word for word by default and keep its strength words (MUST, ALWAYS, NEVER, pause, make sure). Before applying such a change, compare each old rule with its new wording and mark it kept / merged / strengthened / weakened / dropped for the final report.
 
-Whenever a `TODO` is encountered in any file read or verified during this skill, add a question into `questions` for each one, quoting its file, line and text, asking whether it should be added into `.creed/BACKLOG.md` as a backlog item. If at least one `TODO` is found, also add two questions into `questions` (once per run): whether to move ALL the `TODO` items into `.creed/BACKLOG.md` as backlog items, and whether the `TODO` comments should be kept in the sources or erased.
+Whenever one or more `TODO` comments are encountered in any file read or verified during this skill, add a single grouped question into `questions` listing each `TODO` (file, line and text) and asking whether to move all or selected items into `.creed/BACKLOG.md` and whether to keep or erase the `TODO` comments in the sources.
 
 ## 0. Preparation
 
@@ -63,29 +63,28 @@ Now analyze the gathered items closely and systematically to discover flaws.
 
 Start with an empty `fixes` list. Whenever you make any edit based on the rules below, note the change down in it.
 
-For each item of `security-boundaries` list, verify it is:
+For every item in `security-boundaries`, `agent-instructions` and `documented-facts`, verify it is:
+
+1. Clear and unambiguous. Rephrase the source if needed. If the intention is not clear to you, add it into `questions`.
+2. Not duplicated by any other item in any list. If yes, keep only one in the source.
+
+Additionally, for each item of `security-boundaries` list, verify it is:
 
 1. Really a security boundary. If it is giving instructions that are not related to security, move its source into `AGENTS.md` (or appropriate nested file linked from there). If it just describes the project, move its source into `ARCHITECTURE.md` (or appropriate nested file linked from there).
-2. Clear and unambiguous. Rephrase the source if needed. If the intention is not clear to you, add it into `questions`.
-3. Not duplicated by any other item in any list. If yes, keep only one in the source.
-4. Not contradicting `documented-facts`. If yes, add it into `questions` and ask what should win.
+2. Not contradicting `documented-facts`. If yes, add it into `questions` and ask what should win.
 
-For each item of `agent-instructions` list, verify it is:
+Additionally, for each item of `agent-instructions` list, verify it is:
 
 1. Really an agent instruction. If it is imposing a security boundary, move its source into `SECURITY.md` (or appropriate nested file linked from there). If it just describes the project or states a project coding convention, move its source into `ARCHITECTURE.md` (or appropriate nested file linked from there, phrased as a fact) or remove it if `ARCHITECTURE.md` already documents it.
-2. Clear and unambiguous. Rephrase the source if needed. If the intention is not clear to you, add it into `questions`.
-3. Not duplicated by any other item in any list. If yes, keep only one in the source.
-4. Not conflicting with rules imposed by `security-boundaries`. If yes, security rules must win and the instruction must be removed from source.
-5. Not contradicting other `agent-instructions`. If two project-specific rules contradict each other, add it into `questions` and ask which one wins. Local project rules and conventions may intentionally override AgentCreed-managed rules, but it must always be flagged as an intentional or temporary override. If contradiction without such flag exists, add it into `questions` and ask whether to respect the local rule or log it as a finding to fix. Always clarify such rules with the user, never assume the override is acceptable as convention without confirmation.
-6. Not contradicting `documented-facts`. If yes, add it into `questions` and ask what should win.
-7. Effective. Files, skills, tools and commands it refers to must exist and be reachable by agents. If not, fix the reference or add it into `questions`.
+2. Not conflicting with rules imposed by `security-boundaries`. If yes, security rules must win and the instruction must be removed from source.
+3. Not contradicting other `agent-instructions`. If two project-specific rules contradict each other, add it into `questions` and ask which one wins. Local project rules and conventions may intentionally override AgentCreed-managed rules, but it must always be flagged as an intentional or temporary override. If contradiction without such flag exists, add it into `questions` and ask whether to respect the local rule or log it as a finding to fix. Always clarify such rules with the user, never assume the override is acceptable as convention without confirmation.
+4. Not contradicting `documented-facts`. If yes, add it into `questions` and ask what should win.
+5. Effective. Files, skills, tools and commands it refers to must exist and be reachable by agents. If not, fix the reference or add it into `questions`.
 
-For each item of `documented-facts` list, verify it is:
+Additionally, for each item of `documented-facts` list, verify it is:
 
 1. Really a documented fact. If it is imposing a security boundary, move its source into `SECURITY.md` (or appropriate nested file linked from there). If it is giving instructions that are not related to security, move its source into `AGENTS.md` (or appropriate nested file linked from there). If it is a pending task, TODO or open question, move it into `.creed/BACKLOG.md`.
-2. Clear and unambiguous. Rephrase the source if needed. If the intention is not clear to you, add it into `questions`.
-3. Not duplicated by any other item in any list. If yes, keep only one in the source.
-4. Accurate. Verify it against the project's own code and configuration (e.g. package manifests, scripts, folder structure). Take it as fact that third-party libraries do what their API contract, documentation and usage suggest; if their behavior is uncertain, add it into `questions`. Fix verifiably wrong facts, remove transient states (e.g. test counts) and add uncertain cases into `questions`.
+2. Accurate. Verify it against the project's own code and configuration (e.g. package manifests, scripts, folder structure). Take it as fact that third-party libraries do what their API contract, documentation and usage suggest; if their behavior is uncertain, add it into `questions`. Fix verifiably wrong facts, remove transient states (e.g. test counts) and add uncertain cases into `questions`.
 
 For each temporary override (a rule marked with `<!-- TEMPORARY OVERRIDE of AgentCreed: ... -->` in the project-specific part of any `creed-file` or `linked-file`), verify it is:
 

@@ -27,7 +27,6 @@ export const CREED_BLOCK_END = '<!-- \u2191\u2191\u2191 agentcreed \u2191\u2191\
 /** Paths to the AgentCreed skill files */
 export const CREED_SKILLS = [
   '.agents/skills/creed-dev/SKILL.md', 
-  '.agents/skills/creed-chat/SKILL.md', 
   '.agents/skills/creed-scan/SKILL.md',
   '.agents/skills/creed-check/SKILL.md',
   '.agents/skills/creed-explain/SKILL.md',
