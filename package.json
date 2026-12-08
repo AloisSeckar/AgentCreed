@@ -1,6 +1,6 @@
 {
   "name": "agentcreed",
-  "version": "0.0.10",
+  "version": "0.0.11",
   "description": "Methodology for adding AI agents' instructions into SW projects",
   "license": "MIT",
   "author": {
