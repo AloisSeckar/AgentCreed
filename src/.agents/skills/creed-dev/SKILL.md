@@ -28,6 +28,8 @@ description: 'Always-to-be-used collection of best practices for software analys
 
 ## Development
 
+- Before implementing a task, assess its scope. If it appears large (for example, it spans multiple architectural layers or subsystems, bundles several independent user-facing changes, requires non-mechanical edits across many files or is likely to exceed roughly 200 lines of non-mechanical changes), pause before editing. Briefly explain why the scope is large, propose an ordered chain of smaller, independently verifiable subtasks (each leaving the project working and testable), and ask whether to start with step 1, adjust the split, or run the full task in one pass.
+  - Skip this pause for localized changes, purely mechanical edits (e.g. renames, formatting, repetitive updates), work already covered by an approved plan, or when the user explicitly asks to do everything in one pass.
 - Prefer the simplest implementation that satisfies the current requirement. Do not add speculative abstractions, extra options, fallback paths, or handling for unrequested edge cases on your own; if an edge case seems worth handling, ask the user first.
 - Honor DRY principle - using the same code twice is acceptable; the third time it must be refactored into a shared abstraction. Never introduce new code with more repeated patterns than that. Whenever you read code (including tests) and notice such patterns, log them into `.creed/BACKLOG.md`.
 - Follow patterns existing in the current codebase, except those that break the rules of this skill (e.g. repeated code) or boundaries imposed by `SECURITY.md`. Ask before trying to introduce something new.
