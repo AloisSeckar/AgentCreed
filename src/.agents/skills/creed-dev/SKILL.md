@@ -31,7 +31,6 @@ description: 'Always-to-be-used collection of best practices for software analys
 - Prefer the simplest implementation that satisfies the current requirement. Do not add speculative abstractions, extra options, fallback paths, or handling for unrequested edge cases on your own; if an edge case seems worth handling, ask the user first.
 - Honor DRY principle - using the same code twice is acceptable; the third time it must be refactored into a shared abstraction. Never introduce new code with more repeated patterns than that. Whenever you read code (including tests) and notice such patterns, log them into `.creed/BACKLOG.md`.
 - Follow patterns existing in the current codebase, except those that break the rules of this skill (e.g. repeated code) or boundaries imposed by `SECURITY.md`. Ask before trying to introduce something new.
-- Do not re-run a build or test just to find out why it failed. Run it again only after a change that addresses the reported cause. If the same failure repeats after two fix attempts, or the output does not explain the cause, stop and report to the user with the error details and what has been tried.
 - Do not start interactive or long-running application processes (e.g. dev servers, watchers) on your own without asking the user first, unless the harness manages background processes and the task requires runtime verification.
 - Log out-of-scope refactors or issues you notice into `.creed/BACKLOG.md` instead of bundling them with the current task.
 - Do not remove unused code you encounter on your own. Log it into `.creed/BACKLOG.md`.
@@ -58,5 +57,10 @@ description: 'Always-to-be-used collection of best practices for software analys
 - Only edit `ARCHITECTURE.md`, `README.md` and documentation files referenced from there as part of keeping documentation up to date.
 - If you detect a documentation file unreachable from either `ARCHITECTURE.md` or `README.md`, log it into `.creed/BACKLOG.md`.
 - Never edit instruction files (`AGENTS.md`, `SECURITY.md`, skills and other agent instructions) or AgentCreed-managed text in any file on your own. If you detect any issue in them, log it into `.creed/SUGGESTIONS.md`. The only exception is the `creed-check` skill, which may edit the project-specific parts of instruction files as it describes.
+
+## Troubleshooting
+
+- Do not re-run a build or test just to find out why it failed. Run it again only after a change that addresses the reported cause. If the same failure repeats after two fix attempts, or the output does not explain the cause, stop and report to the user with the error details and what has been tried.
+- When a non-obvious error likely originates in a third-party open-source dependency, search the error message in the upstream project's issue tracker (e.g. GitHub) instead of guessing, if search tools are available.
 
 <!-- ↑↑↑ agentcreed ↑↑↑ -->
