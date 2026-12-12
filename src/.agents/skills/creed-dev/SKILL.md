@@ -65,5 +65,6 @@ description: 'Always-to-be-used collection of best practices for software analys
 - Do not re-run a build or test just to find out why it failed. Run it again only after a change that addresses the reported cause. If the same failure repeats after two fix attempts, or the output does not explain the cause, stop and report to the user with the error details and what has been tried.
 - When a non-obvious error likely originates in a third-party open-source dependency, search the error message in the upstream project's issue tracker (e.g. GitHub) instead of guessing, if search tools are available.
 - Focus on fixing the root cause rather than just treating or masking the symptoms.
+- If three concurrent attempts to solve an issue fail, stop, explain what have been tried so far and what problems still prevail.
 
 <!-- ↑↑↑ agentcreed ↑↑↑ -->
