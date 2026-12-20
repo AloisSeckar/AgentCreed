@@ -73,4 +73,4 @@ Values come from the template of the same path. Existing files are merged, not o
 
 For more details about project architecture, see [ARCHITECTURE.md](ARCHITECTURE.md)
 
-Run the focused tests with `pnpm test` (the script calls `pnpm vitest run`, so pnpm is required). Tests use temporary directories and mocked downloads, without accessing GitHub.
+Run the test suite with `pnpm test` (the script calls `pnpm vitest run`, so pnpm is required). Tests use temporary directories inside the project and mocked downloads, without accessing GitHub.

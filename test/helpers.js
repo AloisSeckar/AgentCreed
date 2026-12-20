@@ -2,14 +2,16 @@ import { EventEmitter } from 'node:events'
 import fs from 'node:fs/promises'
 import https from 'node:https'
 import { syncBuiltinESMExports } from 'node:module'
-import os from 'node:os'
 import path from 'node:path'
 import readline from 'node:readline'
 import { Readable } from 'node:stream'
+import { fileURLToPath } from 'node:url'
 import { expect, onTestFinished, vi } from 'vitest'
 import {
   CREED_AGENT_SETTINGS, CREED_BLOCK_BEGIN, CREED_BLOCK_END, CREED_FILES, CREED_FILES_URL, CREED_SKILLS,
 } from '../bin/utils/constants.js'
+
+const projectRoot = fileURLToPath(new URL('../', import.meta.url))
 
 /** Skill frontmatter used by mocked templates */
 export const METADATA = '---\nname: creed-dev\ndescription: Template skill\n---'
@@ -84,7 +86,7 @@ export const templateUrl = file => `${CREED_FILES_URL}${file}`
  */
 export async function setupFixture(answers = [], templateBlock = block('Keep this instruction.')) {
   const cwd = process.cwd()
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'agentcreed-test-'))
+  const directory = await fs.mkdtemp(path.join(projectRoot, '.agentcreed-test-'))
   process.chdir(directory)
   onTestFinished(async () => {
     vi.restoreAllMocks()
@@ -148,7 +150,7 @@ export async function setupFixture(answers = [], templateBlock = block('Keep thi
  * @returns {Promise<{outside: string}|null>} The outside directory, or null when the platform refuses to create the link.
  */
 export async function linkOutside(link) {
-  const outside = await fs.mkdtemp(path.join(os.tmpdir(), 'agentcreed-outside-'))
+  const outside = await fs.mkdtemp(path.join(projectRoot, '.agentcreed-outside-'))
   onTestFinished(() => fs.rm(outside, { recursive: true, force: true }))
   try {
     await fs.symlink(outside, link, 'junction')

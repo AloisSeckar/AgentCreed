@@ -15,6 +15,18 @@ import {
 
 const BLOCK = block('Keep this instruction.')
 
+test('keeps test fixtures inside the project while symlink targets stay outside the fixture', async () => {
+  const projectRoot = process.cwd()
+  await setupFixture()
+  const fixture = process.cwd()
+  expect(path.dirname(fixture)).toBe(projectRoot)
+  const link = await linkOutside('.outside')
+  if (link) {
+    expect(path.dirname(link.outside)).toBe(projectRoot)
+    expect(link.outside).not.toBe(fixture)
+  }
+})
+
 test('preserves duplicate and one-line instructions through real helper calls and repeat runs', async () => {
   await setupFixture(declineSettings(2))
   const body = 'Keep this instruction.\n\n\n  Preserve indentation.  \nKeep this instruction.'

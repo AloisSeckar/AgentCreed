@@ -3,3 +3,7 @@ node_modules
 
 # Vitest reports and artifacts
 .vitest/
+
+# internal test directories
+/.agentcreed-test-*/
+/.agentcreed-outside-*/
