@@ -42,7 +42,7 @@ It is not - at least not yet - oriented toward fully autonomous agentic systems.
 
 ### Setup behavior
 
-The `npx agentcreed setup [true|false]` command processes `AGENTS.md`, `ARCHITECTURE.md`, and `SECURITY.md` in the current working directory, followed by `.creed/SUGGESTIONS.md` (a file where agents collect pending findings about agent instructions), `.creed/BACKLOG.md` (a file where agents collect pending tasks for the project), `.creed/JOURNAL.md` (an open journal of project decisions and lessons learned), and the `creed-dev`, `creed-scan`, `creed-check` and `creed-explain` skills. Missing files are copied from the complete templates, creating directories as needed. Finally, `.creed/.meta` is updated with `version` (the installed CLI version) and `check: never` (should be checked again), and the closing hint suggests `creed-check` if `.creed/.meta` already existed or `creed-scan` on a fresh setup.
+The `npx agentcreed setup [true|false]` command processes `AGENTS.md`, `ARCHITECTURE.md`, and `SECURITY.md` in the current working directory, followed by `.creed/SUGGESTIONS.md` (a file where agents collect pending findings about agent instructions), `.creed/BACKLOG.md` (a file where agents collect pending tasks for the project), `.creed/JOURNAL.md` (an open journal of project decisions and lessons learned), and the `creed-dev`, `creed-scan`, `creed-check`, `creed-explain` and `creed-qa` skills. Missing files are copied from the complete templates, creating directories as needed. Finally, `.creed/.meta` is updated with `version` (the installed CLI version) and `check: never` (should be checked again), and the closing hint suggests `creed-check` if `.creed/.meta` already existed or `creed-scan` on a fresh setup.
 
 Templates come from the GitHub release tag matching the installed CLI version (`refs/tags/v<version>/src/`).
 
@@ -55,6 +55,19 @@ Existing files are merged in memory, preserving CRLF line endings when present a
 Unless `true` is passed, setup asks whether to run automatically or prompt once per file; declining a file leaves it untouched. Automatic mode suppresses further per-file prompts (excluding the [agent command permissions](#agent-command-permissions)). Malformed markers, unterminated skill frontmatter, and failed downloads stop setup with an error. A failed merge leaves its original intact; files already processed are not rolled back.
 
 When used on a project where Agent Creed is already established, it effectively acts like an update - the project-specific content is preserved, and Agent Creed blocks and files are updated to the latest versions.
+
+### On-demand quality review
+
+Run the `/creed-qa` command in your agent when you think the work is finished. The skill runs on demand only, so agents that support manual-only skills do not start it from a plain text request.
+
+The scope depends on the Git worktree:
+
+- **Uncommitted changes** - only those changes and the code that directly uses them are checked. The response says that the review was not project-wide.
+- **Clean worktree** - the whole project is checked.
+
+Changes inside `.creed/` are ignored when choosing the scope. You can also name the scope yourself, for example `/creed-qa checkout flow`.
+
+The [skill](src/.agents/skills/creed-qa/SKILL.md) runs the project's existing checks, traces the most critical flows and then checks areas that match the project, such as a visual interface, CLI or stored data. It records up to 10 new findings per run in `.creed/BACKLOG.md` with severity, evidence, impact and a way to verify a fix. The agent reports what was and was not checked and does not fix anything.
 
 ### Agent command permissions
 

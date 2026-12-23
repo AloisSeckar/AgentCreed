@@ -58,6 +58,7 @@ Skills shipped in `src/.agents/skills/`:
 - `creed-scan` - scaffolds project-specific info (based on <https://www.skills.sh/cloudai-x/claude-workflow-v2/analyzing-projects>)
 - `creed-check` - checks consistency of instruction files and accuracy of documentation
 - `creed-explain` - explains what the agent did in the last iteration and why
+- `creed-qa` - on an explicit request, reviews uncommitted changes (or the whole project if the worktree is clean) and records actionable findings
 
 ## Entry Points
 
