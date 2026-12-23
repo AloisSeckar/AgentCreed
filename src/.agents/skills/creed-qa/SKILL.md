@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 # creed-qa
 
-The goal is to critically look at user's project and point out security, design, UX and other flaws. Record confirmed problems in `.creed/BACKLOG.md`. Do not fix anything.
+The goal is to critically look at the user's project and point out security, design, UX and other flaws. Record confirmed problems in `.creed/BACKLOG.md`. Do not fix anything.
 
 These exceptions apply during this skill only:
 

@@ -29,7 +29,7 @@ It is not - at least not yet - oriented toward fully autonomous agentic systems.
 ## Principles
 
 - This should be a universal portable solution applicable to any AI harness tool used
-- Thus the solution is centered around the [`AGENTS.md`](https://agents.md/) file, which became a de facto standard lately
+- Thus the solution is centered around the [`AGENTS.md`](https://agents.md/) file, which has lately become a de facto standard
 - Repeatable actions and workflows are described using [`Agent skills`](https://agentskills.io/) which is also a well-established tool
 - On the contrary, this project is less focused on `Agents personas` as this seems to be fragmented and vendor-specific (as of August 2026)
 - As I am mostly a JS/TS dev now, the output is an NPM CLI tool that can be invoked in Node-like environments and help to scaffold everything
@@ -71,7 +71,7 @@ The [skill](src/.agents/skills/creed-qa/SKILL.md) runs the project's existing ch
 
 ### Agent command permissions
 
-Before updating `.creed/.meta`, both setup and update offer to pre-approve a short list of safe commands (e.g. `git status`, `git pull --ff-only`) for individual agent tools, and to force a confirmation or refusal for risky ones (e.g. `git stash drop`). This prompt is **always shown, even in automatic mode**, because the files change what agents may do without asking. Select the tools to configure in the interactive prompt (use arrow keys and space to toggle, then Enter to confirm; confirming with none selected skips all):
+Before updating `.creed/.meta`, setup (also when run through the deprecated `update` alias) offers to pre-approve a short list of safe commands (e.g. `git status`, `git pull --ff-only`) for individual agent tools, and to force a confirmation or refusal for risky ones (e.g. `git stash drop`). This prompt is **always shown, even in automatic mode**, because the files change what agents may do without asking. Select the tools to configure in the interactive prompt (use arrow keys and space to toggle, then Enter to confirm; confirming with none selected skips all):
 
 | Tool | File |
 | ---- | ---- |
