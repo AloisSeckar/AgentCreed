@@ -38,7 +38,7 @@ export async function creedSetup(autoRun = false) {
         showDebug(`'${file}' file already up to date.`)
       } else {
         await writeContainedFile(file, updated)
-        showDebug(`'${file}' file updated.`)
+        showMessage({ message: `'${file}' file updated.`, color: 'cyan' })
       }
     } catch (error) {
       throw new Error(`Could not set up '${file}' from ${url}: ${error.message}`, { cause: error })
