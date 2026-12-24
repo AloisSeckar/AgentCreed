@@ -71,7 +71,7 @@ The [skill](src/.agents/skills/creed-qa/SKILL.md) runs the project's existing ch
 
 ### Agent command permissions
 
-Before updating `.creed/.meta`, setup (also when run through the deprecated `update` alias) offers to pre-approve a short list of safe commands (e.g. `git status`, `git pull --ff-only`) for individual agent tools, and to force a confirmation or refusal for risky ones (e.g. `git stash drop`). This prompt is **always shown, even in automatic mode**, because the files change what agents may do without asking. Select the tools to configure in the interactive prompt (use arrow keys and space to toggle, then Enter to confirm; confirming with none selected skips all):
+Before updating `.creed/.meta`, setup offers to pre-approve a short list of safe commands (e.g. `git status`, `git pull --ff-only`) for individual agent tools, and to force a confirmation or refusal for risky ones (e.g. `git stash drop`). This prompt is **always shown, even in automatic mode**, because the files change what agents may do without asking. Select the tools to configure in the interactive prompt (use arrow keys and space to toggle, then Enter to confirm; confirming with none selected skips all):
 
 | Tool | File |
 | ---- | ---- |

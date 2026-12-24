@@ -366,30 +366,9 @@ test('refuses to write agent permissions through a symlinked directory pointing 
   expect(await fs.readdir(link.outside)).toEqual([])
 })
 
-test('the CLI logs a deprecation warning for update and delegates to setup', async () => {
-  await setupFixture()
-  await fs.writeFile('AGENTS.md', `# Mine\n\n${block('Old instruction.')}\n`)
+test('the CLI rejects the removed update command', async () => {
   const cli = new URL('../bin/cli.js', import.meta.url).href
   const script = `
-    import https from 'node:https'
-    import { EventEmitter } from 'node:events'
-    import { Readable } from 'node:stream'
-    import readline from 'node:readline'
-    readline.createInterface = ({ input }) => ({
-      close() {}, on() {}, once() {},
-      prompt: () => setImmediate(() => input.emit('keypress', undefined, { name: 'return' })),
-    })
-    https.get = (url, callback) => {
-      const request = new EventEmitter()
-      request.destroy = error => queueMicrotask(() => request.emit('error', error))
-      queueMicrotask(() => {
-        const response = Readable.from([Buffer.from(${JSON.stringify(`# T\n\n${BLOCK}\n`)})])
-        response.statusCode = 200
-        response.headers = {}
-        callback(response)
-      })
-      return request
-    }
     process.argv = ['node', 'cli.js', 'update', 'true']
     await import(${JSON.stringify(cli)})
   `
@@ -397,13 +376,8 @@ test('the CLI logs a deprecation warning for update and delegates to setup', asy
     encoding: 'utf8', timeout: 20000,
   })
   expect(result.error).toBeUndefined()
-  expect(result.stderr).toBe('')
-  expect(result.status).toBe(0)
-  expect(result.stdout).toContain('Deprecated for removal')
-  expect(result.stdout).toContain('SETUP COMPLETE')
-  expect(await fs.readFile('AGENTS.md', 'utf8')).toBe(`# Mine\n\n${BLOCK}\n`)
-  expect(await fs.readFile('SECURITY.md', 'utf8')).toBe(`# T\n\n${BLOCK}\n`)
-  expect(await fs.readFile(CREED_META_FILE, 'utf8')).toBe(`version: "${CREED_VERSION}"\ncheck: never\n`)
+  expect(result.stderr).toContain('agentcreed setup [true|false]')
+  expect(result.status).toBe(1)
 })
 
 test('the CLI reports setup failures and exits nonzero', async () => {

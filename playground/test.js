@@ -8,8 +8,8 @@ const playgroundDir = dirname(fileURLToPath(import.meta.url))
 const cliScript = resolve(playgroundDir, '../bin/cli.js')
 
 const command = process.argv[2]
-if (!['setup', 'update'].includes(command)) {
-  console.error('Usage: node test.js <setup|update>')
+if (command !== 'setup') {
+  console.error('Usage: node test.js setup')
   process.exit(1)
 }
 

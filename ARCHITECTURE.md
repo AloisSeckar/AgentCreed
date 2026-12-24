@@ -25,8 +25,8 @@ Single-package CLI. Templates are not bundled - they are downloaded at runtime f
 npx agentcreed <cmd> [true|false]
         │
    bin/cli.js ──► bin/setup.js  ──► download src/<file> from GitHub (CREED_FILES_URL)
-   (`update` logs deprecation        ├─ missing file → create from template
-    warning and delegates here)      └─ existing file → merge in memory (preserving CRLF), write if changed
+                           ├─ missing file → create from template
+                           └─ existing file → merge in memory (preserving CRLF), write if changed
 ```
 
 Setup also updates `.creed/.meta` (`CREED_META_FILE`) via `updateMetaFile()` with `version: <CREED_VERSION>` and `check: never`, preserving other entries and without downloading a template. Whether `.creed/.meta` already existed before updating determines the closing skill hint (`creed-check` if it existed, `creed-scan` otherwise).
@@ -41,13 +41,13 @@ Managed content is delimited by `CREED_BLOCK_BEGIN` / `CREED_BLOCK_END` marker l
 
 ## Key Directories
 
-- `bin/` - CLI entry (`cli.js`, where `update` is a deprecated alias) and setup command implementation (`setup.js`)
+- `bin/` - CLI entry (`cli.js`) and setup command implementation (`setup.js`)
 - `bin/utils/` - shared constants (version, template URL, markers, managed file list) and `install.js` (template download, merge/replace of managed blocks, metadata file updating)
 - `src/` - templates distributed to target projects (`AGENTS.md`, `ARCHITECTURE.md`, `SECURITY.md`, `.creed/SUGGESTIONS.md`, `.creed/BACKLOG.md`, `.creed/JOURNAL.md`, `.agents/skills/*`, and agent permission configs `.vscode/settings.json`, `.claude/settings.json`, `.gemini/settings.json`, `.cursor/cli.json`); root `AGENTS.md`, `ARCHITECTURE.md` and `SECURITY.md` point to them and add project-specific content
-- `.agents/skills/` - stub skills pointing to `src/.agents/skills/` so agent harnesses discover them in this repo; running `setup` or `update` here would merge full template content into them
+- `.agents/skills/` - stub skills pointing to `src/.agents/skills/` so agent harnesses discover them in this repo; running `setup` here would merge full template content into them
 - `test/` - Vitest suite for setup and CLI behavior (temporary directories inside the project, mocked `https.get` and `readline`, Vitest snapshots)
 - `playground/` - manual sandbox; `test.js` runs the CLI against `void/` (empty project) and `established/` (pre-existing files)
-- `.creed/` - versioned agent work files; `SUGGESTIONS.md` (pending findings about agent instructions), `BACKLOG.md` (pending project tasks) and `JOURNAL.md` (open journal of decisions and lessons learned) are merged/updated by setup and update like other managed files, and `.meta` stores `key: value` metadata (`version` and `check` timestamp or `never`) updated by setup and `creed-check`
+- `.creed/` - versioned agent work files; `SUGGESTIONS.md` (pending findings about agent instructions), `BACKLOG.md` (pending project tasks) and `JOURNAL.md` (open journal of decisions and lessons learned) are merged/updated by setup like other managed files, and `.meta` stores `key: value` metadata (`version` and `check` timestamp or `never`) updated by setup and `creed-check`
 - `.vscode/` - editor file associations and VS Code terminal auto-approve permissions (`settings.json`)
 
 The `README.md` describes usage and merge behavior.
@@ -65,7 +65,7 @@ Skills shipped in `src/.agents/skills/`:
 - CLI: `bin/cli.js` (`bin.agentcreed` in `package.json`)
 - Package main: `index.js` (prints usage hint only)
 - Tests: `pnpm test`
-- Manual sandbox: `node playground/test.js setup|update` (hits GitHub, modifies playground files)
+- Manual sandbox: `node playground/test.js setup` (hits GitHub, modifies playground files)
 
 ## Conventions
 

@@ -4,7 +4,7 @@
  * CLI tool to make necessary adjustments in target project folder.
  */
 
-import { getPackageManager, showMessage, showError, showWarning } from 'elrh-cosca'
+import { getPackageManager, showMessage, showError } from 'elrh-cosca'
 import { CREED_VERSION } from './utils/constants.js'
 
 // get parameters passed by user
@@ -20,14 +20,11 @@ const args = process.argv.slice(2); // semicolon required
     showMessage({ message: `AGENT CREED CLI v${CREED_VERSION}`, color: 'green' })
 
     switch (args[0]) {
-      case 'update':
-        showWarning('WARNING: Deprecated for removal\nUse `setup` for both setup and update functionality.')
-        // falls through
       case 'setup':
         await (await import('./setup.js')).creedSetup(autoRun)
         break
       default:
-        showError(`[agentcreed] Usage: \`${getPackageManager()} agentcreed setup|update [true|false]\``)
+        showError(`[agentcreed] Usage: \`${getPackageManager()} agentcreed setup [true|false]\``)
         status = 1
     }
     
