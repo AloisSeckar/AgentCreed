@@ -1,6 +1,6 @@
 {
   "name": "agentcreed",
-  "version": "0.0.12",
+  "version": "0.0.13",
   "description": "Methodology for adding AI agents' instructions into SW projects",
   "keywords": [
     "AI",
