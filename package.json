@@ -35,12 +35,12 @@
     "test": "pnpm vitest run"
   },
   "dependencies": {
-    "elrh-cosca": "^0.6.0"
+    "elrh-cosca": "^0.6.1"
   },
   "devDependencies": {
     "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=22.13.0"
   }
