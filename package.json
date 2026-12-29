@@ -2,19 +2,25 @@
   "name": "agentcreed",
   "version": "0.0.12",
   "description": "Methodology for adding AI agents' instructions into SW projects",
+  "keywords": [
+    "AI",
+    "agents",
+    "software",
+    "methodology"
+  ],
+  "homepage": "https://github.com/AloisSeckar/AgentCreed#readme",
+  "bugs": {
+    "url": "https://github.com/AloisSeckar/AgentCreed/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AloisSeckar/AgentCreed.git"
+  },
   "license": "MIT",
   "author": {
     "name": "Alois Seckar",
     "email": "alois.seckar@gmail.com",
     "url": "http://aloisseckar.com/"
-  },
-  "homepage": "https://github.com/AloisSeckar/AgentCreed#readme",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/AloisSeckar/AgentCreed.git"
-  },
-  "bugs": {
-    "url": "https://github.com/AloisSeckar/AgentCreed/issues"
   },
   "type": "module",
   "main": "index.js",
@@ -34,14 +40,8 @@
   "devDependencies": {
     "vitest": "^5.1.2"
   },
-  "keywords": [
-    "AI",
-    "agents",
-    "software",
-    "methodology"
-  ],
+  "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=22.13.0"
-  },
-  "packageManager": "pnpm@12.23.0"
+  }
 }
