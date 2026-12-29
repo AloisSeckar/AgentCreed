@@ -62,14 +62,19 @@ Rules for `SUGGESTIONS.md` only:
 
 ## Journal
 
-- [JOURNAL.md](./.creed/JOURNAL.md) - open journal recording decisions made during conversations and lessons learned from troubles encountered during development and debugging.
+- [JOURNAL.md](./.creed/JOURNAL.md) - open journal recording lasting reasons behind non-obvious decisions and non-obvious pitfalls to avoid repeating.
 
 Rules for `JOURNAL.md`:
 
 - Consult `JOURNAL.md` on demand when investigating historical reasons, debugging issues or making design decisions, to avoid repeating past mistakes.
-- When a notable decision is made or a lesson is learned during development or debugging, add it to `JOURNAL.md` and notify the user.
+- Add an entry only when it serves one of two purposes:
+  - **Lasting "why"**: a non-obvious design, architecture, naming or policy decision whose reason might not be clear from the code a year later (e.g. trade-offs, rejected alternatives, external constraints).
+  - **Recurring pitfalls**: a non-obvious bug, tooling/environment quirk or debugging lesson that someone could easily hit again.
+- Do not log what was implemented (feature summaries, changelogs, domain specs or formulas), routine fixes (e.g. stale snapshots, standard refactors), one-off task approvals or temporary plans. When in doubt, consult the proposed entry with user first.
 - Group entries under `## YYYY-MM-DD` headings with the newest day at the top (immediately after `<!-- ↑↑↑ agentcreed ↑↑↑ -->`). If today's heading already exists, add to it; otherwise prepend a new heading.
-- Use unordered, unstructured bullet points (`- ...`). Keep each entry descriptive and short, not long prose.
+- Use unordered bullet points (`- ...`). Keep each entry to 1–2 short sentences focused on the reason or pitfall, not a task summary.
 - Before adding an entry, read `JOURNAL.md` to avoid duplicating an existing note.
+- Journal entries are permanent and must not be deleted once settled. Exception: if a decision changes on the same day as part of ongoing development or testing, erase the original entry and keep only the finalized decision.
+- Always notify user when adding an entry.
 
 <!-- ↑↑↑ agentcreed ↑↑↑ -->
