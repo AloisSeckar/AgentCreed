@@ -1,0 +1,48 @@
+name: Stage Agent Creed
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: npm dist-tag
+        type: choice
+        required: true
+        default: latest
+        options:
+          - latest
+          - alpha
+          - dev
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
+        with:
+          runtime: node@24
+          install: false
+      - run: pnpm install --frozen-lockfile
+      - name: Stage package
+        env:
+          TAG: ${{ inputs.tag }}
+        shell: bash
+        run: |
+          case "$TAG" in
+            dev|latest|alpha) ;;
+            *) echo "Invalid npm dist-tag: $TAG" >&2; exit 1 ;;
+          esac
+          pnpm stage publish --access public --tag "$TAG"
